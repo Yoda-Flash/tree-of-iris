@@ -13,13 +13,56 @@
 </head>
 <body>
     <div class="background">
-        <img src="background.png" alt="background" id="background">
-        <img src="tree.png" alt="tree" id="tree">
+        <img src="assets/background.png" alt="background" id="background">
+        <img src="assets/tree.png" alt="tree" id="tree">
         <div class="menu">
-            <p> Click on the tree to leave a gift and a message! </p>
-            <p id="count">Current message count: 0</p>
+            <div class="menu-prompt">
+                <p> Click on the tree to leave a gift and a message! </p>
+                <p id="count">Current message count: 0</p>
+            </div>
+            <div class="menu-form">
+                <form id="form">
+                    <div id="name">
+                        <label for="nameInput">Your name: </label>
+                        <input id="nameInput" type="text" maxlength="30" required>
+                    </div>
+                    <div id="message">
+                        <label for="messageInput">Your message: </label>
+                        <br>
+                        <textarea id="messageInput" type="text" maxlength="200"> </textarea>
+                    </div>
+                    <div id="gift">
+                        Choose a gift or ornament: <br>
+                        <label><input type="radio" name="gift" value="gift1.png" checked><img src="assets/gift1.png" alt="Gift 1"></label>
+                        <label><input type="radio" name="gift" value="gift2.png"><img src="assets/gift2.png" alt="Gift 2"></label>
+                        <label><input type="radio" name="gift" value="gift3.png"><img src="assets/gift3.png" alt="Gift 3"></label>
+                        <label><input type="radio" name="gift" value="gift4.png"><img src="assets/gift4.png" alt="Gift 4"></label>
+                        <label><input type="radio" name="custom" value="draw" id="draw-your-own"><img src="assets/draw.png" alt="Draw your own" id="customImage"></label>
+                    </div>
+                    <div id="buttons">
+                        <button type="submit" id="submitButton">Hang the gift!</button>
+                        <button type="button" id="cancelButton" class="outline">Cancel</button>
+                    </div>
+                </form>
+                <dialog id="pixel-editor">
+                    <div class="toolbar">
+                        <input type="color" id="colorPicker" value="#000000">
+                        <button id="eraserButton">Eraser</button>
+                        <button id="clearButton">Clear</button>
+                        <button id="downloadButton">Download PNG</button>
+                        <button id="doneButton">Done!</button>
+                    </div>
+                    <canvas id="pixelCanvas" width="320" height="320"></canvas>
+                </dialog>
+            </div>
+            <div class="read">
+
+            </div>
         </div>
     </div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
     <script src="script.js"></script>
 </body>
 </html>

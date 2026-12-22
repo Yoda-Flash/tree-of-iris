@@ -3,6 +3,7 @@ body {
     padding: 0;
     overflow-x: auto;
     overflow-y: auto;
+    font-family: 'Jacquard 12', serif;
 }
 
 .background {
@@ -40,11 +41,137 @@ body {
     width: 40%;
     top: 5%;
     right: 5%;
-    color: #d9efff;
-    /*text-shadow: 2px 2px 20px rgb(0 17 28);*/
-    text-shadow: 0 0 10px #02283f, 0 0 25px #01121f;
-    font-size: xxx-large;
-    font-family: 'Jacquard 12', serif;
     text-align: center;
     align-content: center;
+    display: grid;
+}
+
+.menu-prompt {
+    grid-area: 1 / 1;
+    color: #d9efff;
+    text-shadow: 0 0 10px #02283f, 0 0 25px #01121f;
+    font-size: xxx-large;
+}
+
+.menu-form {
+    grid-area: 1 / 1;
+    height: 100%;
+    width: 100%;
+
+    background: rgb(118 176 255 / 0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(200, 223, 255, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgb(1 22 37 / 0.5);
+
+    padding: 20px;
+    display: flex;
+    justify-items: left;
+    align-items: center;
+    text-align: left;
+
+    font-size: x-large;
+    color: #001231;
+    text-shadow: 0 0 10px #fff, 0 0 25px #01121f;
+}
+
+.menu-form form {
+    width: 100%;
+}
+
+input, textarea {
+    background: rgb(118 176 255 / 0.15);
+    backdrop-filter: blur(15px);
+    border: 2px inset rgba(200, 223, 255, 0.4);
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgb(0 1 2 / 0.5);
+}
+
+textarea {
+    width: 100%;
+}
+
+#gift input {
+    opacity: 0;
+    position: absolute;
+}
+
+#gift img {
+    aspect-ratio: 1 / 1;
+    width: 15%;
+    border: 3px solid black;
+    border-radius: 12px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 15px #fff);
+}
+
+#gift input:checked + img {
+    border-color: green;
+    background: #e5f3e9;
+}
+
+#buttons {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*border: 3px solid black;*/
+}
+
+#buttons button {
+    margin-left: 40px;
+    margin-right: 40px;
+    height: 40px;
+    width: 40%;
+
+    background: rgb(118 176 255 / 0.15);
+    backdrop-filter: blur(15px);
+    border: 2px inset rgba(200, 223, 255, 0.4);
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgb(0 1 2 / 0.5);
+
+    font-family: 'Jacquard 12', serif;
+    font-size: x-large;
+    text-shadow: 0 0 10px #fff, 0 0 25px #01121f;
+}
+
+#pixel-editor[open] {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+
+    background: rgb(118 176 255 / 0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(200, 223, 255, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgb(1 22 37 / 0.5);
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.toolbar button {
+    background: rgb(118 176 255 / 0.15);
+    backdrop-filter: blur(15px);
+    border: 2px inset rgba(200, 223, 255, 0.4);
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgb(0 1 2 / 0.5);
+
+    cursor: pointer;
+
+    font-family: 'Jacquard 12', serif;
+    text-shadow: 0 0 10px #fff, 0 0 25px #01121f;
+}
+
+#pixelCanvas {
+    position: relative;
+    border: 2px solid #333;
+    cursor: crosshair;
+    image-rendering: pixelated;
+    background-color: #ffffff;
+    touch-action: none;
 }
