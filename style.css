@@ -1,0 +1,50 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+.background {
+    width: max(100%, calc((100dvh) * (1344 / 752)));
+    height: auto;
+    aspect-ratio: 1344 / 752;
+    /*height: 100vh;*/
+    display: block;
+    /*background-image: url("background.png");*/
+    /*background-size: cover;*/
+    /*background-repeat: no-repeat;*/
+    position: relative;
+}
+
+#background {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    object-position: left bottom;
+}
+
+#tree {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    height: 75%;
+    width: auto;
+    filter: drop-shadow(0 4px 8px rgb(17 0 0));
+}
+
+.menu {
+    position: absolute;
+    height: 75%;
+    width: 40%;
+    top: 5%;
+    right: 5%;
+    color: #d9efff;
+    /*text-shadow: 2px 2px 20px rgb(0 17 28);*/
+    text-shadow: 0 0 10px #02283f, 0 0 25px #01121f;
+    font-size: xxx-large;
+    font-family: 'Jacquard 12', serif;
+    text-align: center;
+    align-content: center;
+}
