@@ -14,7 +14,9 @@
 <body>
     <div class="background">
         <img src="assets/background.png" alt="background" id="background">
-        <img src="assets/tree.png" alt="tree" id="tree">
+        <div id="treeContainer">
+            <img src="assets/tree.png" alt="tree" id="tree">
+        </div>
         <div class="menu">
             <div class="menu-prompt">
                 <p> Click on the tree to leave a gift and a message! </p>
@@ -29,7 +31,7 @@
                     <div id="message">
                         <label for="messageInput">Your message: </label>
                         <br>
-                        <textarea id="messageInput" type="text" maxlength="200"> </textarea>
+                        <textarea id="messageInput" maxlength="200" required></textarea>
                     </div>
                     <div id="gift">
                         Choose a gift or ornament: <br>
@@ -37,7 +39,7 @@
                         <label><input type="radio" name="gift" value="gift2.png"><img src="assets/gift2.png" alt="Gift 2"></label>
                         <label><input type="radio" name="gift" value="gift3.png"><img src="assets/gift3.png" alt="Gift 3"></label>
                         <label><input type="radio" name="gift" value="gift4.png"><img src="assets/gift4.png" alt="Gift 4"></label>
-                        <label><input type="radio" name="custom" value="draw" id="draw-your-own"><img src="assets/draw.png" alt="Draw your own" id="customImage"></label>
+                        <label><input type="radio" name="custom" value="gift5.png" id="draw-your-own"><img src="assets/gift5.png" alt="Draw your own" id="customImage"></label>
                     </div>
                     <div id="buttons">
                         <button type="submit" id="submitButton">Hang the gift!</button>
