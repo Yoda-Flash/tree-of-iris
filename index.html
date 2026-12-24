@@ -39,14 +39,14 @@
                         <label><input type="radio" name="gift" value="gift2.png"><img src="assets/gift2.png" alt="Gift 2"></label>
                         <label><input type="radio" name="gift" value="gift3.png"><img src="assets/gift3.png" alt="Gift 3"></label>
                         <label><input type="radio" name="gift" value="gift4.png"><img src="assets/gift4.png" alt="Gift 4"></label>
-                        <label><input type="radio" name="custom" value="gift5.png" id="draw-your-own"><img src="assets/gift5.png" alt="Draw your own" id="customImage"></label>
+                        <label><input type="radio" name="custom" value="gift5.png" id="drawYourOwn"><img src="assets/gift5.png" alt="Draw your own" id="customImage"></label>
                     </div>
                     <div id="buttons">
                         <button type="submit" id="submitButton">Hang the gift!</button>
                         <button type="button" id="cancelButton" class="outline">Cancel</button>
                     </div>
                 </form>
-                <dialog id="pixel-editor">
+                <dialog id="pixelEditor">
                     <div class="toolbar">
                         <input type="color" id="colorPicker" value="#000000">
                         <button id="eraserButton">Eraser</button>
@@ -58,7 +58,8 @@
                 </dialog>
             </div>
             <div class="read">
-
+                <p id="messageText"></p>
+                <p id="nameText">— </p>
             </div>
         </div>
     </div>

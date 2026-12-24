@@ -27,8 +27,13 @@ const gift = document.getElementById("gift");
 const submitButton = document.getElementById("submitButton");
 const cancelButton = document.getElementById("cancelButton");
 
-const canvasButton = document.getElementById("draw-your-own");
-const pixelEditor = document.getElementById("pixel-editor");
+const readPanel = document.querySelector(".read");
+readPanel.style.visibility = "hidden";
+const nameText = document.getElementById("nameText");
+const messageText = document.getElementById("messageText");
+
+const canvasButton = document.getElementById("drawYourOwn");
+const pixelEditor = document.getElementById("pixelEditor");
 const canvas = document.getElementById("pixelCanvas");
 const ctx = canvas.getContext("2d");
 const colorPicker = document.getElementById("colorPicker");
@@ -85,11 +90,23 @@ const showGift = (gift) => {
     image.style.transform = "translate(-50%, -50%)";
     image.style.position = "absolute";
 
-    image.addEventListener("click", function () {
-        // readGift.src = gift.picture;
-        // readMessage.textContent = gift.message;
-        // readName.textContent = "from " + gift.name;
-        // readBox.showModal();
+    image.addEventListener("click", () => {
+        if (readPanel.style.visibility === "visible") {
+            if (messageText.textContent === gift.message) {
+                readPanel.style.visibility = "hidden";
+                if (isEditing) {
+                    menuForm.style.visibility = "visible";
+                } else {
+                    menuPrompt.style.visibility = "visible";
+                }
+                return;
+            }
+        }
+        menuPrompt.style.visibility = "hidden";
+        menuForm.style.visibility = "hidden";
+        readPanel.style.visibility = "visible";
+        messageText.textContent = gift.message;
+        nameText.textContent = "— " + gift.name;
     });
 
     treeContainer.appendChild(image);
@@ -98,23 +115,24 @@ const showGift = (gift) => {
     count.textContent = "Current message count: " + giftCount;
 }
 
-tree.addEventListener("click", function (e) {
+tree.addEventListener("click", (e) => {
     const rect = tree.getBoundingClientRect();
     x = ((e.clientX - rect.left) / rect.width) * 100;
     y = ((e.clientY - rect.top) / rect.height) * 100;
 
     if (!isEditing) {
         isEditing = true;
-        menuPrompt.style.visibility = "hidden";
-        menuForm.style.visibility = "visible";
     }
+        menuPrompt.style.visibility = "hidden";
+        readPanel.style.visibility = "hidden";
+        menuForm.style.visibility = "visible";
 });
 
-notebook.on("child_added", function (snapshot) {
+notebook.on("child_added", (snapshot) => {
     showGift(snapshot.val());
 });
 
-submitButton.addEventListener("click", function (e) {
+submitButton.addEventListener("click", (e) => {
     if (nameInput.value.trim() === "" || messageInput.value.trim() === "") return;
     e.preventDefault();
     isEditing = false;
@@ -129,48 +147,56 @@ submitButton.addEventListener("click", function (e) {
     console.log(gift.querySelector("input[type='radio']:checked")?.closest("label")?.querySelector("img").src);
     nameInput.value = "";
     messageInput.value = "";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    customImageIcon.src = "assets/gift5.png";
 
     menuPrompt.style.visibility = "visible";
     menuForm.style.visibility = "hidden";
+});
+
+cancelButton.addEventListener("click", (e) => {
+    menuPrompt.style.visibility = "visible";
+    menuForm.style.visibility = "hidden";
+    isEditing = false;
 })
 
-canvasButton.addEventListener("click", function (e) {
+canvasButton.addEventListener("click", (e) => {
     pixelEditor.showModal();
 });
 
-canvas.addEventListener("pointerdown", function (e) {
+canvas.addEventListener("pointerdown", (e) => {
     isDrawing = true;
     drawPixel(e);
 });
 
-canvas.addEventListener("pointermove", function (e) {
+canvas.addEventListener("pointermove", (e) => {
     if (isDrawing) drawPixel(e);
 });
 
-window.addEventListener("pointerup", function (e) {
+window.addEventListener("pointerup", (e) => {
     isDrawing = false;
 });
 
-colorPicker.addEventListener("input", function (e) {
+colorPicker.addEventListener("input", (e) => {
     isErasing = false;
 });
 
-eraserButton.addEventListener("click", function (e) {
+eraserButton.addEventListener("click", (e) => {
     isErasing = true;
 });
 
-clearButton.addEventListener("click", function (e) {
+clearButton.addEventListener("click", (e) => {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 });
 
-downloadButton.addEventListener("click", function (e) {
+downloadButton.addEventListener("click", (e) => {
     const link = document.createElement("a");
     link.download = "pixel-art.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
 });
 
-doneButton.addEventListener("click", function (e) {
+doneButton.addEventListener("click", (e) => {
     customImageIcon.src = canvas.toDataURL("image/png");
 
     const checkedRadio = gift.querySelector("input[type='radio']:checked");
@@ -181,7 +207,7 @@ doneButton.addEventListener("click", function (e) {
     pixelEditor.close();
 });
 
-gift.addEventListener("change", function (e) {
+gift.addEventListener("change", (e) => {
     if (e.target.type === 'radio' && e.target.checked) {
         gift.querySelectorAll('input[type="radio"]').forEach(radio => {
             if (radio !== e.target) {
